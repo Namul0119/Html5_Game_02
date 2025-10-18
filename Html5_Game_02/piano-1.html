@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head> 
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>그때 그 시절 - 피아노</title>
+  <link rel="preload" href="images/piano_building.png" as="image">
+  <link rel="preload" href="images/piano.png" as="image">
+  <link rel="preload" href="images/child_pencil.png" as="image">
+  <link rel="preload" href="images/child_piano.png" as="image">
+  <link rel="preload" href="images/teacher01.png" as="image">
+  <link rel="preload" href="images/teacher02.png" as="image">
+  <link rel="preload" href="images/teacher03.png" as="image">
+  <link rel="preload" href="images/lesson_card.png" as="image">
+  <link rel="preload" href="images/apple.png" as="image">
+  <link rel="preload" href="images/strawberry.png" as="image">
+  <link rel="preload" href="images/peach.png" as="image">
+  <link rel="preload" href="images/heart.png" as="image">
+  <link rel="stylesheet" href="css/style_piano-1.css" />
+</head>
+
+<body>
+  <!-- 인트로: 건물 + 말풍선 -->
+  <section id="intro" aria-hidden="false">
+    <img class="building" src="images/piano_building.png" alt="피아노 학원 건물">
+    <div class="bubble">피아노 학원 가는 중…</div>
+  </section>
+
+  <!-- 게임 -->
+  <section id="game" aria-hidden="true">
+    <!-- 왼쪽: 피아노/아이 -->
+    <div id="pianoArea">
+      <img id="pianoImg" src="images/piano.png" alt="피아노">
+      <img id="childImg" src="images/child_pencil.png" alt="아이(연필)">
+    </div>
+
+    <!-- 가운데: 진도 카드 -->
+    <div id="cardArea">
+      <img class="cardBase" src="images/lesson_card.png" alt="진도 카드">
+      <!-- 4행 × 4개 = 16 점(분홍원) -->
+      <div id="dotsGrid" aria-label="진도원">
+        <!-- 행 1: 사과 -->
+        <button class="dot" data-row="0" data-col="0"></button>
+        <button class="dot" data-row="0" data-col="1"></button>
+        <button class="dot" data-row="0" data-col="2"></button>
+        <button class="dot" data-row="0" data-col="3"></button>
+        <!-- 행 2: 딸기 -->
+        <button class="dot" data-row="1" data-col="0"></button>
+        <button class="dot" data-row="1" data-col="1"></button>
+        <button class="dot" data-row="1" data-col="2"></button>
+        <button class="dot" data-row="1" data-col="3"></button>
+        <!-- 행 3: 복숭아(=호박으로 쓰던 라인) -->
+        <button class="dot" data-row="2" data-col="0"></button>
+        <button class="dot" data-row="2" data-col="1"></button>
+        <button class="dot" data-row="2" data-col="2"></button>
+        <button class="dot" data-row="2" data-col="3"></button>
+        <!-- 행 4: 하트 -->
+        <button class="dot" data-row="3" data-col="0"></button>
+        <button class="dot" data-row="3" data-col="1"></button>
+        <button class="dot" data-row="3" data-col="2"></button>
+        <button class="dot" data-row="3" data-col="3"></button>
+      </div>
+      <!-- 과일 컬러 이미지가 덮이는 레이어 -->
+      <div id="fruitOverlay"></div>
+
+      <div id="cardText">
+        <div id="cardDate"></div>
+        <div id="cardTitle"></div>
+      </div>
+    </div>
+
+    <!-- 오른쪽: 문(직접 그리기) + 창문 안 선생님 -->
+    <div id="doorArea" aria-live="polite">
+      <div class="door">
+        <div class="doorWin">
+          <img id="teacher" alt="선생님" />
+        </div>
+        <div class="doorKnob" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- HUD(작은 도움말) -->
+    <ul id="hud">
+      <li>선생님 없음/옆모습: <b>마우스 꾹</b> (색칠)</li>
+      <li>선생님 정면: <b>스페이스바 꾹</b> (연주 자세)</li>
+      <li>정면일 때 마우스 누르면 <b>즉시 게임 오버</b></li>
+    </ul>
+
+    <!-- 게임오버/성공 모달 -->
+    <dialog id="modal">
+      <h3 id="modalTitle">게임 오버</h3>
+      <p id="modalMsg">선생님이 보고 있는데 색칠하다 걸렸어요!</p>
+      <menu>
+        <button id="retryBtn" class="btn">다시하기</button>
+        <button id="homeBtn" class="btn">메인으로</button>
+      </menu>
+    </dialog>
+  </section>
+
+  <script>
+      // 재생 후보 (원하는 곡으로 경로 바꿔!)
+      window.PIANO_TRACKS = [
+        'audio/sonatina.mp3'
+      ];
+  </script>
+
+  <script src="js/js_piano-1.js"></script>
+</body>
+</html>

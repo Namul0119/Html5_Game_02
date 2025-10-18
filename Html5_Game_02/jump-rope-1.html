@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>줄넘기 리듬 – 몸풀기</title>
+  <link rel="stylesheet" href="css/style_jump-1.css" />
+</head>
+<body>
+  <div class="stage">
+    <!-- 좌/우 푹신 패드벽 -->
+    <div class="wall left"><div class="pad-col" id="padL"></div></div>
+
+    <div class="arena" id="arena">
+      <div class="timerBox"><div class="timerFill" id="timerFill"></div></div>
+
+      <div class="hud">
+        <div>점수: <b id="score">0</b></div>
+        <div class="best">최고: <b id="best">0</b></div>
+      </div>
+
+      <div class="player-wrap">
+        <div class="signals">
+          <div class="lamp" id="lampL" aria-label="왼발"></div>
+          <div class="lamp" id="lampR" aria-label="오른발"></div>
+          <div class="lampX" id="lampX">X</div>
+        </div>
+        <!-- ↓ 준비자세 기본 이미지 (파일명은 app.js에서도 설정됨) -->
+        <img id="player" class="player" alt="줄넘기 캐릭터 준비자세" src="images/pose_ready.png">
+      </div>
+
+      <div class="help">←: 왼발 / →: 오른발 / Space: 모아뛰기 / X: 크로스</div>
+    </div>
+
+    <div class="wall right"><div class="pad-col" id="padR"></div></div>
+    <div class="floor"></div>
+  </div>
+
+  <!-- 게임오버 모달 -->
+  <dialog id="gameOver">
+    <h3 id="goTitle">게임 오버</h3>
+    <p id="goMsg">타이밍을 놓쳤어요!</p>
+    <div class="actions">
+      <button class="btn ghost" id="btnHome">메인</button>
+      <button class="btn alt" id="btnRetry">다시하기</button>
+    </div>
+  </dialog>
+
+  <script src="js/js_jump-1.js"></script>
+</body>
+</html>

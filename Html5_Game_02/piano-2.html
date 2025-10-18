@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>음표 통과 리듬 게임</title>
+    <link rel="stylesheet" href="css/style_piano-2.css" />
+</head>
+<body>
+    <div id="app">
+        <div class="frame">
+        <!-- 콘텐츠 박스(고정 비율) -->
+        <div class="sheet" id="sheet">
+            <!-- 교재 이미지(크롭 없음) -->
+            <img id="bg" src="images/theme01.png" alt="교재" />
+            <!-- 게임/오선은 투명 캔버스 위에 그림 -->
+            <canvas id="game"></canvas>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud">행: <span id="row">1</span> / 3</div>
+
+        <!-- 게임 오버 -->
+        <div id="gameOver" class="modal" style="display:none">
+            <div class="card">
+            <div class="title">🎵 게임 오버</div>
+            <div id="reason" class="reason">놓쳤어요!</div>
+            <div class="score">점수: <span id="finalScore">0</span></div>
+            <button id="retry" class="btn">다시 시작</button>
+            <button id="goMain" class="btn">메인으로</button>
+            <div class="hint">클릭/터치로 점프 · 뚫린 링은 반드시 통과</div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <script src="js/js_piano-2.js?v=wrapper_full_20251017"></script>
+</body>
+</html>

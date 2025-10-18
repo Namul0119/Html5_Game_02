@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>그때 그 시절</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <!-- 배경: 원본 전체가 보이도록 contain -->
+    <img id="bg" src="images/bg_schoolyard.png" alt="" />
+
+    <!-- 가독용 얇은 오버레이 -->
+    <div class="bg-overlay" aria-hidden="true"></div>
+
+    <!-- 메인 허브 -->
+    <main class="hub" role="main" aria-labelledby="title">
+        <h1 id="title" class="title">그때 그 시절</h1>
+
+        <section class="grid" aria-label="장소 목록">
+        <button class="card" data-place="piano" aria-label="피아노 학원">
+            <div class="icon">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+                <rect x="12" y="24" width="96" height="72" rx="14" class="st f"/>
+                <rect x="20" y="72" width="80" height="18" rx="4" class="st"/>
+                <path d="M32 72V90M44 72V90M56 72V90M68 72V90M80 72V90" class="st"/>
+                <rect x="30" y="72" width="8" height="12" rx="2" class="f st"/>
+                <rect x="42" y="72" width="8" height="12" rx="2" class="f st"/>
+                <rect x="66" y="72" width="8" height="12" rx="2" class="f st"/>
+                <rect x="78" y="72" width="8" height="12" rx="2" class="f st"/>
+            </svg>
+            </div>
+            <strong>피아노 학원</strong>
+            <span>리듬 · 이론</span>
+        </button>
+
+        <button class="card" data-place="taekwondo" aria-label="태권도 학원">
+            <div class="icon">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M12 44H108" class="st"/>
+                <path d="M22 44L60 62L98 44" class="st"/>
+                <rect x="52" y="58" width="16" height="24" rx="3" class="st f"/>
+                <path d="M52 70L26 88M68 70L94 90" class="st"/>
+            </svg>
+            </div>
+            <strong>태권도 학원</strong>
+            <span>줄넘기 · 미트 · 품새</span>
+        </button>
+
+        <button class="card" data-place="school" aria-label="학교">
+            <div class="icon">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M20 84H100V52L60 28L20 52Z" class="st f"/>
+                <rect x="54" y="60" width="12" height="18" rx="2" class="st"/>
+                <rect x="30" y="60" width="12" height="10" rx="2" class="st"/>
+                <rect x="78" y="60" width="12" height="10" rx="2" class="st"/>
+            </svg>
+            </div>
+            <strong>학교</strong>
+            <span>우유당번 · 알림장</span>
+        </button>
+
+        <button class="card" data-place="playground" aria-label="놀이터">
+            <div class="icon">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M20 30V90M100 30V90M20 30H100" class="st"/>
+                <path d="M50 30V70M70 30V70" class="st"/>
+                <rect x="46" y="70" width="28" height="6" rx="2" class="st f"/>
+                <path d="M84 50L100 46V80Q90 90 78 80" class="st"/>
+            </svg>
+            </div>
+            <strong>놀이터</strong>
+            <span>쥐잡기 · 그네 · S보드</span>
+        </button>
+        </section>
+    </main>
+
+    <!-- (선택) 장소 클릭 시 사용할 캔버스 -->
+    <canvas id="game" width="960" height="540" hidden></canvas>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

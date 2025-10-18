@@ -1,0 +1,118 @@
+:root{
+  --bg-green:#7fe05a;
+  --bg-green-hi:#b8f29f;
+  --floor:#dcdcdc;
+  --ink:#0b0e18;
+  --danger:#ff3b30;
+  --lamp-off:#e7e7e7;
+  --lamp-on:#ff5147;
+  --ui:#111;
+}
+html,body{height:100%;}
+body{
+  margin:0; background:#f5ecd9; font-family:system-ui,Apple SD Gothic Neo,Segoe UI,Roboto,Arial,sans-serif;
+  color:#111; overflow:hidden;
+}
+
+/* ===== 레이아웃 ===== */
+.stage{
+  position:relative; height:100vh; width:100vw; overflow:hidden;
+  display:grid; grid-template-columns:minmax(64px,12vw) 1fr minmax(64px,12vw);
+  grid-template-rows:1fr auto;
+  grid-template-areas:
+    "wallL arena wallR"
+    "floor floor floor";
+}
+/* 반사 연두 벽(뒤) */
+.arena{
+  grid-area:arena; position:relative; display:flex; align-items:center; justify-content:center;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 55%),
+    linear-gradient(180deg, var(--bg-green-hi) 0%, var(--bg-green) 38%, var(--bg-green) 62%, #68ca48 100%);
+}
+
+/* 좌우 푹신 패드 벽 */
+.wall{position:relative;}
+.wall .pad-col{position:absolute; inset:8% 18%; display:flex; flex-direction:column; gap:12px;}
+.wall .seg{
+  height:56px; border-radius:10px; box-shadow:inset 0 3px 8px rgba(0,0,0,.22), inset 0 -2px 4px rgba(255,255,255,.55);
+}
+.left .pad-col{left:18%; right:18%;}
+.right .pad-col{left:18%; right:18%;}
+.left {grid-area:wallL; background:linear-gradient(90deg, rgba(0,0,0,.08), rgba(0,0,0,0));}
+.right{grid-area:wallR; background:linear-gradient(270deg, rgba(0,0,0,.08), rgba(0,0,0,0));}
+
+/* 바닥 */
+.floor{
+  grid-area:floor; background:var(--floor); box-shadow:0 -8px 24px rgba(0,0,0,.18) inset;
+}
+
+/* ===== 캐릭터 ===== */
+.player-wrap{
+  position:relative; width:min(520px, 72vw); max-width:520px; aspect-ratio:3/4;
+  display:flex; align-items:center; justify-content:center;
+}
+.player{
+  position:relative; width:76%; transition:transform .08s ease;
+  image-rendering:auto; filter:drop-shadow(0 8px 10px rgba(0,0,0,.15));
+}
+.flipX{ transform:scaleX(-1); }
+
+/* 머리 위 신호등 */
+.signals{
+  position:absolute; top:6%; left:50%; transform:translateX(-50%);
+  display:flex; gap:10px; align-items:center; justify-content:center;
+}
+.lamp{
+  width:30px; height:24px; border-radius:4px; background:var(--lamp-off);
+  border:2px solid rgba(0,0,0,.25); box-shadow:0 2px 3px rgba(0,0,0,.15) inset;
+}
+.lamp.on{ background:var(--lamp-on); box-shadow:0 0 10px 2px rgba(255,81,71,.65), inset 0 2px 3px rgba(0,0,0,.25); }
+
+.lampX{
+  position:absolute; top:-6px; left:50%; transform:translateX(-50%);
+  width:64px; height:64px; border-radius:12px; background:rgba(255,255,255,.85);
+  border:2px solid rgba(0,0,0,.2); display:none; align-items:center; justify-content:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.15);
+  font-weight:900; font-size:38px; color:var(--danger); line-height:1;
+}
+.lampX.show{display:flex;}
+
+/* 시간바(우상단) */
+.timerBox{
+  position:absolute; top:14px; right:18px; width:200px; height:14px;
+  background:rgba(255,255,255,.6); border:2px solid rgba(0,0,0,.2);
+  border-radius:9px; overflow:hidden;
+  box-shadow:0 1px 6px rgba(0,0,0,.15);
+}
+.timerFill{height:100%; width:100%; background:linear-gradient(90deg,#67d46f,#27ae60);}
+.timerLow{ background:linear-gradient(90deg,#ffaf5f,#ff5147); }
+
+/* 점수 */
+.hud{
+  position:absolute; left:18px; top:14px; color:var(--ui); font-weight:700; text-shadow:0 1px 0 #fff9;
+  display:flex; gap:18px; align-items:center; font-size:16px;
+}
+.hud b{font-size:18px;}
+.best{opacity:.8}
+
+/* 중앙 하단 안내 */
+.help{
+  position:absolute; bottom:10px; left:50%; transform:translateX(-50%); font-size:13px; opacity:.8;
+  background:rgba(255,255,255,.6); padding:6px 10px; border-radius:8px; border:1px solid rgba(0,0,0,.1);
+}
+
+/* 모달 */
+dialog{
+  padding:16px 18px; border-radius:12px; border:none; box-shadow:0 12px 24px rgba(0,0,0,.25);
+  width:min(420px,90vw);
+}
+dialog::backdrop{ background:rgba(0,0,0,.35); }
+dialog h3{margin:.2rem 0 .6rem;}
+.btn{
+  background:#111; color:#fff; border:none; padding:8px 12px; border-radius:8px;
+  font-weight:700; cursor:pointer;
+}
+.btn.alt{background:#2e7dff}
+.btn.ghost{background:#fff; color:#111; border:1px solid #111;}
+.actions{display:flex; gap:8px; justify-content:flex-end; margin-top:10px;}
